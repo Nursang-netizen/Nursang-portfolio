@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Space Grotesk", sans-serif;
+    background: #0a0a0a;
+    color: #f3f4f6;
+}
+
+@layer utilities {
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .animate-blink {
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+
+  .animate-loading-bar {
+    animation: loading 0.8s ease infinite;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======== ADD AFTER YOUR EXISTING CODE ======== */
+
+/* Background Image Styles */
+body {
+  background-image: url('/src/assets/everest-bg.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Creates parallax effect on scroll */
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+/* Dark overlay for text readability - ADJUST OPACITY AS NEEDED */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Change 0.5 to: 0.4 (lighter) or 0.6 (darker) */
+  z-index: -1;
+}
+
+/* Ensure content sits above background */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional: Performance fix for mobile */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll; /* Better mobile performance */
+  }
+}
+
+/* Optional: Add subtle parallax depth */
+.parallax-depth {
+  transform: translateZ(-1px) scale(1.1);
+  will-change: transform;
+}
+
